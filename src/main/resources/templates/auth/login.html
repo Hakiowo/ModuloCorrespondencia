@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingreso al Sistema</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="login-shell">
+    <section class="card login-card">
+        <div class="brand" style="margin-bottom: 22px;">
+            <div class="brand-mark">HR</div>
+            <div>
+                <h1 class="brand-title">Hojas de Ruta</h1>
+                <p class="brand-subtitle">Sistema de flujo documental</p>
+            </div>
+        </div>
+
+        <h1>Ingresar</h1>
+        <p>Accede para revisar, crear o derivar hojas de ruta.</p>
+
+        <div class="toast toast-error" th:if="${mensajeError != null}" th:text="${mensajeError}"></div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="field">
+                <label for="username">Usuario</label>
+                <input id="username" type="text" name="username" autocomplete="username" required autofocus>
+            </div>
+
+            <div class="field" style="margin-top: 14px;">
+                <label for="password">Contrasena</label>
+                <input id="password" type="password" name="password" autocomplete="current-password" required>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Ingresar</button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

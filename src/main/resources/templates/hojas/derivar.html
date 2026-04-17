@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derivar Hoja de Ruta</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app-shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">HR</div>
+            <div>
+                <h1 class="brand-title">
+                    Derivar hoja
+                    <span th:text="${#numbers.formatInteger(hoja.numeroHoja, 4)}"></span>/<span th:text="${hoja.gestion}"></span>
+                </h1>
+                <p class="brand-subtitle">Registra el siguiente movimiento del documento</p>
+            </div>
+        </div>
+        <div class="top-actions">
+            <span class="user-pill">Usuario: <strong th:text="${usuarioNombreSesion}"></strong></span>
+            <a class="btn btn-secondary" th:href="@{/sistema/hojas}">Volver</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-ghost" type="submit">Salir</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="card page-card">
+        <div class="toast toast-error" th:if="${mensajeError != null}" th:text="${mensajeError}"></div>
+        <div class="toast toast-success" th:if="${mensajeExito != null}" th:text="${mensajeExito}"></div>
+
+        <div class="details-grid">
+            <div class="detail-card">
+                <span class="detail-label">Solicitante</span>
+                <span class="detail-value" th:text="${hoja.nombreSolicitante}"></span>
+            </div>
+            <div class="detail-card">
+                <span class="detail-label">Destino actual</span>
+                <span class="detail-value" th:text="${hoja.usuarioDestino.nombrePersona}"></span>
+            </div>
+            <div class="detail-card detail-wide">
+                <span class="detail-label">Referencia</span>
+                <span class="detail-value" th:text="${hoja.documento.referencia}"></span>
+            </div>
+        </div>
+
+        <form th:action="@{'/sistema/hojas/' + ${hoja.idHojaRuta} + '/derivar'}" method="post">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="destinatarioId">Nuevo usuario destino</label>
+                    <select id="destinatarioId" name="destinatarioId" required>
+                        <option value="">Seleccione un usuario</option>
+                        <option th:each="usuario : ${usuarios}"
+                                th:value="${usuario.idUsuario}"
+                                th:text="${usuario.nombrePersona}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="accion">Accion indicada</label>
+                    <select id="accion" name="accion" required>
+                        <option value="">Seleccione una accion</option>
+                        <option th:each="accion : ${accionesDisponibles}"
+                                th:value="${accion}"
+                                th:text="${accion}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="field field-wide">
+                    <label for="proveido">Proveido opcional</label>
+                    <textarea id="proveido" name="proveido" placeholder="Detalle la instruccion si corresponde."></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Derivar hoja</button>
+                <a class="btn btn-secondary" th:href="@{/sistema/hojas}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

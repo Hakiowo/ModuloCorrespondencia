@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${'Hoja de Ruta ' + #numbers.formatInteger(hoja.numeroHoja, 4)}">Hoja de Ruta</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 8mm 7mm;
+        }
+
+        body {
+            margin: 0;
+            background: #fff;
+            color: #000;
+            font-family: Calibri, Arial, sans-serif;
+        }
+
+        .no-print {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 10px auto 12px;
+            padding: 10px 12px;
+            width: 695.31pt;
+            border: 1px solid rgba(24, 32, 42, 0.12);
+            border-radius: 14px;
+            background: #ffffff;
+            box-shadow: 0 10px 28px rgba(20, 33, 61, 0.12);
+            font-family: Calibri, Arial, sans-serif;
+            font-size: 11pt;
+        }
+
+        .no-print-title {
+            font-weight: 700;
+            color: #18202a;
+        }
+
+        .no-print-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .no-print button,
+        .no-print a {
+            min-height: 34px;
+            padding: 0 12px;
+            border: 1px solid rgba(24, 32, 42, 0.16);
+            border-radius: 11px;
+            background: #fff;
+            color: #174ea6;
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .no-print button {
+            color: #fff;
+            border-color: #9f1521;
+            background: linear-gradient(145deg, #d11f2f, #9f1521);
+        }
+
+        .page {
+            width: 695.31pt;
+            margin: 0 auto;
+        }
+
+        .flxmain_table {
+            table-layout: fixed;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        .flxmain_bordered_table {
+            table-layout: fixed;
+            border-collapse: collapse;
+            border-spacing: 0;
+            border: 1px solid silver;
+        }
+
+        .flxmain_bordered_table td {
+            overflow: visible;
+            padding: 0 1.5pt;
+            border: 1px solid silver;
+            writing-mode: horizontal-tb;
+            transform: none;
+            word-break: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .flx0 {
+            background-color: white;
+            color: black;
+            font-size: 9.2pt;
+            font-weight: normal;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: left;
+            vertical-align: bottom;
+            white-space: normal;
+        }
+
+        .flx1 {
+            background-color: white;
+            color: black;
+            font-size: 22pt;
+            font-weight: bold;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: center;
+            vertical-align: middle;
+            white-space: normal;
+            line-height: 1;
+        }
+
+        .flx3 {
+            background-color: white;
+            color: black;
+            font-size: 22pt;
+            font-weight: bold;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .flx4 {
+            background-color: white;
+            color: black;
+            font-size: 11pt;
+            font-weight: bold;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: left;
+            vertical-align: bottom;
+            white-space: normal;
+        }
+
+        .flx5 {
+            background-color: white;
+            color: black;
+            font-size: 11pt;
+            font-weight: normal;
+            font-style: normal;
+            font-family: "Bahnschrift Condensed", "Arial Narrow", Calibri, Arial, sans-serif;
+            text-align: left;
+            vertical-align: bottom;
+            white-space: normal;
+        }
+
+        .flx6 {
+            background-color: white;
+            color: black;
+            font-size: 10pt;
+            font-weight: normal;
+            font-style: normal;
+            font-family: "Bahnschrift SemiBold Condensed", "Arial Narrow", Calibri, Arial, sans-serif;
+            text-align: left;
+            vertical-align: top;
+            white-space: normal;
+            line-height: 1.05;
+        }
+
+        .flx8 {
+            background-color: white;
+            color: black;
+            font-size: 10.3pt;
+            font-weight: bold;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: left;
+            vertical-align: bottom;
+            white-space: normal;
+        }
+
+        .flx9 {
+            background-color: white;
+            color: black;
+            font-size: 24pt;
+            font-weight: bold;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: center;
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        .flx10 {
+            background-color: white;
+            color: black;
+            font-size: 9.2pt;
+            font-weight: normal;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: center;
+            vertical-align: bottom;
+            white-space: normal;
+        }
+
+        .flx11 {
+            background-color: white;
+            color: black;
+            font-size: 10pt;
+            font-weight: bold;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: left;
+            vertical-align: middle;
+            white-space: normal;
+        }
+
+        .flx12,
+        .flx14 {
+            background-color: white;
+            color: black;
+            font-size: 10pt;
+            font-weight: bold;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: left;
+            vertical-align: top;
+            white-space: normal;
+            line-height: 1.1;
+        }
+
+        .flx13 {
+            background-color: white;
+            color: black;
+            font-size: 11pt;
+            font-weight: bold;
+            font-style: normal;
+            font-family: Calibri, Arial, sans-serif;
+            text-align: center;
+            vertical-align: top;
+            white-space: normal;
+        }
+
+        .logo-cell {
+            vertical-align: top;
+            text-align: left;
+            padding: 0;
+            border-left: 1px solid black;
+            border-top: 1px solid black;
+            border-right: 1px solid black;
+            border-bottom: 1px solid black;
+        }
+
+        .logo {
+            margin-top: 2.97pt;
+            margin-left: 4.75pt;
+            width: 42pt;
+            height: 51.75pt;
+            object-fit: contain;
+        }
+
+        .mark {
+            text-align: center;
+            font-weight: bold;
+            font-size: 11pt;
+            white-space: nowrap;
+        }
+
+        .proveido-text {
+            font-weight: normal;
+        }
+
+        @media print {
+            .no-print {
+                display: none;
+            }
+
+            .page {
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="no-print">
+    <div class="no-print-title">
+        Hoja de ruta <span th:text="${#numbers.formatInteger(hoja.numeroHoja, 4)}">0001</span>
+    </div>
+    <div class="no-print-actions">
+        <button onclick="window.print()">⎙ Imprimir</button>
+        <a th:href="@{/sistema/hojas}">Volver</a>
+    </div>
+</div>
+
+<div class="page">
+    <table class="flxmain_bordered_table" border="1" cellpadding="0" cellspacing="0" style="width:695.31pt" summary="Excel Sheet: Hoja1">
+        <col class="flx0" style="width:48.13pt;">
+        <col class="flx0" style="width:56.83pt;">
+        <col class="flx0" style="width:60.78pt;">
+        <col class="flx0" style="width:18.15pt;">
+        <col class="flx0" style="width:60.78pt;">
+        <col class="flx0" style="width:15.78pt;">
+        <col class="flx0" style="width:76.56pt;">
+        <col class="flx0" style="width:18.15pt;">
+        <col class="flx0" style="width:60.78pt;">
+        <col class="flx0" style="width:15.78pt;">
+        <col class="flx0" style="width:90.76pt;">
+        <col class="flx0" style="width:18.93pt;">
+        <col class="flx0" style="width:89.19pt;">
+        <col class="flx0" style="width:64.71pt;">
+
+        <tr style="height:58.26pt;">
+            <td class="flx0 logo-cell">
+                <img class="logo" th:src="@{/img/logo-uap.png}" alt="Logo">
+            </td>
+            <td class="flx1" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" colspan="12">
+                UNIVERSIDAD AMAZONICA DE PANDO<br>
+                HOJA DE RUTA: POSGRADO&nbsp;&nbsp;- <span th:text="${#numbers.formatInteger(hoja.numeroHoja, 4)}">0001</span>
+            </td>
+            <td class="flx3" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${gestion}">2026</td>
+        </tr>
+
+        <tr style="height:15.29pt;">
+            <td class="flx0" th:each="i : ${#numbers.sequence(1,14)}" style="border-top:1px none black;border-bottom:1px none black;"></td>
+        </tr>
+
+        <tr style="height:18.06pt;">
+            <td class="flx4" style="border-left:medium solid black;border-top:medium solid black;border-right:1px solid black;border-bottom:1px solid black;" colspan="3">SOLICITANTE</td>
+            <td class="flx5" style="border-left:1px solid black;border-top:medium solid black;border-right:medium solid black;border-bottom:1px solid black;" colspan="11" th:text="${hoja.nombreSolicitante}">SOLICITANTE</td>
+        </tr>
+        <tr style="height:18.06pt;">
+            <td class="flx4" style="border-left:medium solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" colspan="3">FECHA DE REGISTRO:</td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:medium solid black;border-bottom:1px solid black;" colspan="11" th:text="${hoja.fechaRegistroFormateada}">15/04/2026</td>
+        </tr>
+        <tr style="height:27.67pt;">
+            <td class="flx4" style="border-left:medium solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:medium solid black;" colspan="3">REFERENCIA:</td>
+            <td class="flx6" style="border-left:1px solid black;border-top:1px solid black;border-right:medium solid black;border-bottom:medium solid black;" colspan="11" th:text="${hoja.documento.referencia}">REFERENCIA</td>
+        </tr>
+
+        <tr style="height:15.29pt;">
+            <td class="flx0" th:each="i : ${#numbers.sequence(1,14)}" style="border-top:1px none black;border-bottom:1px none black;"></td>
+        </tr>
+
+        <tbody th:each="iteracion : ${iteraciones}"
+               th:with="derivacion=${historial.size() > iteracion ? historial.get(iteracion) : null},
+                        accionDerivacion=${derivacion != null and derivacion.accion != null ? derivacion.accion : ''},
+                        altoNumero=${iteracion == 0 ? '59.33pt' : (iteracion == 1 ? '49.08pt' : (iteracion == 2 ? '46.89pt' : '52.44pt'))},
+                        altoBloque=${iteracion == 3 ? '83.94pt' : '84.48pt'},
+                        altoSeparador=${iteracion == 0 ? '34.23pt' : '14.57pt'}">
+        <tr style="height:17.48pt;">
+            <td class="flx4" style="border-left:medium solid black;border-top:medium solid black;border-bottom:1px solid black;">DE:</td>
+            <td class="flx4" style="border-top:medium solid black;border-right:medium solid black;border-bottom:1px solid black;" colspan="6"
+                th:text="${derivacion != null and derivacion.remitente != null ? derivacion.remitente.nombrePersona : ''}"></td>
+            <td class="flx8" style="border-left:medium solid black;border-top:medium solid black;border-right:medium solid black;border-bottom:1px solid black;" colspan="7">
+                A: <span th:text="${derivacion != null and derivacion.destinatario != null ? derivacion.destinatario.nombrePersona : ''}"></span>
+            </td>
+        </tr>
+        <tr th:style="${'height:' + (iteracion == 0 ? '13.84pt' : (iteracion == 1 ? '16.36pt' : (iteracion == 2 ? '15.63pt' : '17.48pt')))}">
+            <td class="flx9" style="border-left:medium solid black;border-top:1px none black;border-right:1px solid black;border-bottom:1px solid black;" rowspan="3">
+                <div th:style="${'height:' + altoNumero}" th:text="${iteracion + 1}">1</div>
+            </td>
+            <td class="flx4" style="border-left:1px none black;border-top:1px none black;border-right:1px none black;border-bottom:1px none black;">FECHA:</td>
+            <td class="flx10" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" colspan="2" th:text="${derivacion != null ? derivacion.fechaEnvioFormateada : ''}"></td>
+            <td class="flx4" style="border-left:1px solid black;border-top:1px solid black;border-right:medium solid black;border-bottom:1px solid black;" colspan="3">CODIGO RECEPCION:</td>
+            <td class="flx0" style="border-left:1px none black;border-top:1px solid black;border-bottom:1px solid black;"></td>
+            <td class="flx0" style="border-top:1px none black;border-bottom:1px none black;"></td>
+            <td class="flx0" style="border-top:1px none black;border-bottom:1px none black;"></td>
+            <td class="flx0" style="border-top:1px none black;border-bottom:1px none black;"></td>
+            <td class="flx0" style="border-top:1px none black;border-right:1px none black;border-bottom:1px none black;"></td>
+            <td class="flx10" style="border-left:1px solid black;border-top:1px solid black;border-right:medium solid black;border-bottom:medium solid black;" colspan="2" rowspan="4"></td>
+        </tr>
+        <tr th:style="${'height:' + (iteracion == 0 ? '16.36pt' : (iteracion == 1 ? '16.36pt' : (iteracion == 2 ? '15.63pt' : '17.48pt')))}">
+            <td class="flx11" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" rowspan="2">ACCION:</td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">INFORMAR</td>
+            <td class="flx0 mark" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'informar' ? 'X' : ''}"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">CONTESTAR</td>
+            <td class="flx0 mark" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'contestar' ? 'X' : ''}"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:medium solid black;border-bottom:1px solid black;">TOMAR NOTA</td>
+            <td class="flx0 mark" style="border-left:1px none black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'tomar nota' ? 'X' : ''}"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">DAR CURSO</td>
+            <td class="flx0 mark" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'dar curso' ? 'X' : ''}"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">COORDINAR</td>
+            <td class="flx0 mark" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'coordinar' ? 'X' : ''}"></td>
+        </tr>
+        <tr th:style="${'height:' + (iteracion == 0 ? '29.13pt' : (iteracion == 1 ? '16.36pt' : (iteracion == 2 ? '15.63pt' : '17.48pt')))}">
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">ARCHIVAR</td>
+            <td class="flx0 mark" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'archivar' ? 'X' : ''}"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">TERMINAR</td>
+            <td class="flx0 mark" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'terminar' ? 'X' : ''}"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:medium solid black;border-bottom:1px solid black;">OTRO</td>
+            <td class="flx0 mark" style="border-left:1px none black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'otro' ? 'X' : ''}"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;">EN ESPERA</td>
+            <td class="flx0 mark" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;" th:text="${accionDerivacion == 'en espera' ? 'X' : ''}"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;"></td>
+            <td class="flx0" style="border-left:1px solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:1px solid black;"></td>
+        </tr>
+        <tr th:style="${'height:' + altoBloque}">
+            <td class="flx14" style="border-left:medium solid black;border-top:1px solid black;border-right:medium solid black;border-bottom:medium solid black;" colspan="7">
+                PROVEIDO: <span class="proveido-text" th:text="${derivacion != null and derivacion.proveido != null ? derivacion.proveido : ''}"></span>
+            </td>
+            <td class="flx13" style="border-left:medium solid black;border-top:1px solid black;border-right:1px solid black;border-bottom:medium solid black;" colspan="5">FIRMA</td>
+        </tr>
+        <tr th:if="${iteracion < 3}" th:style="${'height:' + altoSeparador}">
+            <td class="flx0" th:each="i : ${#numbers.sequence(1,14)}" style="border-top:1px none black;border-bottom:1px none black;"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

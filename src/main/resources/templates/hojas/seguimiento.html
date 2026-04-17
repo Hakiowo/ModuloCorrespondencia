@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Hoja de Ruta</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app-shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark">HR</div>
+            <div>
+                <h1 class="brand-title">
+                    Seguimiento hoja
+                    <span th:text="${#numbers.formatInteger(hoja.numeroHoja, 4)}"></span>/<span th:text="${hoja.gestion}"></span>
+                </h1>
+                <p class="brand-subtitle">Historial completo de movimientos</p>
+            </div>
+        </div>
+        <div class="top-actions">
+            <span class="user-pill">Usuario: <strong th:text="${usuarioNombreSesion}"></strong></span>
+            <a class="btn btn-secondary" th:href="@{/sistema/hojas}">Volver</a>
+            <a class="btn btn-primary"
+               th:href="@{'/sistema/hojas/' + ${hoja.idHojaRuta} + '/imprimir'}"
+               target="_blank">⎙ Imprimir</a>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-ghost" type="submit">Salir</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="card page-card">
+        <div class="toast toast-error" th:if="${mensajeError != null}" th:text="${mensajeError}"></div>
+        <div class="toast toast-success" th:if="${mensajeExito != null}" th:text="${mensajeExito}"></div>
+
+        <div class="details-grid">
+            <div class="detail-card">
+                <span class="detail-label">Solicitante</span>
+                <span class="detail-value" th:text="${hoja.nombreSolicitante}"></span>
+            </div>
+            <div class="detail-card">
+                <span class="detail-label">Fecha de creacion</span>
+                <span class="detail-value" th:text="${hoja.fechaRegistroFormateada}"></span>
+            </div>
+            <div class="detail-card">
+                <span class="detail-label">Estado</span>
+                <span class="status-badge detail-value" th:attr="data-status=${hoja.estado}" th:text="${hoja.estado}"></span>
+            </div>
+            <div class="detail-card">
+                <span class="detail-label">Numero</span>
+                <span class="number-chip detail-value" th:text="${#numbers.formatInteger(hoja.numeroHoja, 4)}"></span>
+            </div>
+            <div class="detail-card detail-full">
+                <span class="detail-label">Referencia</span>
+                <span class="detail-value" th:text="${hoja.documento.referencia}"></span>
+            </div>
+        </div>
+
+        <div class="toast toast-success" th:if="${hoja.estado == 'COMPLETADA'}">Hoja finalizada.</div>
+        <div class="toast toast-error" th:if="${hoja.estado == 'INVALIDADA'}">Hoja invalidada.</div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Remitente</th>
+                    <th>Destinatario</th>
+                    <th>Fecha envio</th>
+                    <th>Accion</th>
+                    <th>Estado</th>
+                    <th>Proveido</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="d : ${historial}">
+                    <td th:text="${d.remitente != null ? d.remitente.nombrePersona : hoja.nombreSolicitante}"></td>
+                    <td th:text="${d.destinatario != null ? d.destinatario.nombrePersona : 'Sin destinatario'}"></td>
+                    <td th:text="${d.fechaEnvioFormateada}"></td>
+                    <td><span class="action-badge" th:text="${d.accion}"></span></td>
+                    <td><span class="status-badge" th:attr="data-status=${d.estado}" th:text="${d.estado}"></span></td>
+                    <td th:text="${d.proveido}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(historial)}">
+                    <td colspan="6">
+                        <div class="empty-state">Todavia no hay movimientos registrados.</div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>
